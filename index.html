@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수업 녹화본 안내 · 사업부용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one long scroll, a red REC dot as the thread, numbered flow, department tabs that open real Drive folders. */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --ink:#121820; --muted:#566070; --line:#dde2ea; --soft:#e8edf3;
+  --rec:#d92b25; --drive:#0b7a86; --warn-bg:#fff1ef; --warn-line:#f2b9b4;
+  --font-display:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --surface:#151b24; --ink:#eef2f7; --muted:#9aa5b5; --line:#263041; --soft:#1b2330;
+    --rec:#ff5a52; --drive:#3cc0cc; --warn-bg:#2a1816; --warn-line:#6b2f2a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --surface:#151b24; --ink:#eef2f7; --muted:#9aa5b5; --line:#263041; --soft:#1b2330;
+  --rec:#ff5a52; --drive:#3cc0cc; --warn-bg:#2a1816; --warn-line:#6b2f2a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;font-size:16px;word-break:keep-all}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--drive);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0 8px}
+.eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow i{width:10px;height:10px;border-radius:50%;background:var(--rec);display:inline-block}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em}
+.lead{color:var(--muted);margin-top:12px;max-width:62ch}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto}
+nav.top b{font-weight:900;white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav.top b i{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:pulse 1.6s infinite}
+nav.top a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;white-space:nowrap;padding:6px 2px}
+nav.top a:hover{color:var(--ink)}
+@keyframes pulse{50%{opacity:.25}}
+
+/* hero */
+.hero{padding:56px 0 8px}
+.hero h1{font-size:clamp(34px,6.4vw,64px);font-weight:900;letter-spacing:-.03em;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.hero p.sub{margin-top:18px;font-size:18px;color:var(--muted);max-width:52ch}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.obs{background:#0b0f15;color:#e8edf4;border-radius:16px;padding:18px 20px 22px;border:1px solid #243041;box-shadow:0 20px 50px -24px rgba(10,20,40,.5)}
+.obs .bar{display:flex;gap:6px;margin-bottom:16px}
+.obs .bar span{width:10px;height:10px;border-radius:50%;background:#2c3a4d}
+.obs .screen{background:#141c28;border-radius:10px;height:130px;display:grid;place-items:center;color:#7d8da3;font-size:14px;border:1px dashed #2c3a4d}
+.obs .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-family:var(--font-mono);font-size:15px}
+.obs .rec{display:flex;align-items:center;gap:10px;color:#ff6b63}
+.obs .rec i{width:12px;height:12px;border-radius:50%;background:#ff4a40;animation:pulse 1.4s infinite}
+.obs .mic{display:flex;gap:3px;align-items:flex-end;height:22px}
+.obs .mic s{display:block;width:5px;background:#3cc0cc;border-radius:2px;text-decoration:none}
+
+/* why */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);margin-bottom:12px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{color:var(--muted)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:28px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.rule small{font-size:13px;color:var(--muted);font-weight:500}
+.rule strong{font-size:22px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.rule p{color:var(--muted);font-size:14.5px}
+.rule.no strong{color:var(--rec)}
+.notice{margin-top:16px;display:flex;gap:14px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:16px 18px}
+.notice svg{flex:none;margin-top:3px}
+.notice b{display:block}
+.notice.bar{width:100%;align-items:center;text-align:left;margin-top:12px;padding:14px 20px}
+.notice.bar svg{margin-top:0}
+.notice.bar b{display:inline;margin-right:8px}
+.notice.info{background:var(--soft);border-color:var(--line);margin-top:20px}
+
+/* flow */
+.flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.flow li:last-child::before{background:var(--rec);color:#fff}
+.flow li:last-child{grid-column:1/-1}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow p{color:var(--muted);font-size:15px}
+code,.mono{font-family:var(--font-mono);font-size:.92em;background:var(--soft);padding:2px 7px;border-radius:6px;word-break:break-all}
+
+/* steps lists */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+ol.steps{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
+ol.steps li::marker{color:var(--muted);font-weight:700}
+
+/* path */
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.path .f{display:flex;align-items:center;gap:8px;background:var(--soft);padding:10px 14px;border-radius:10px;font-weight:700}
+.path .f.me{background:var(--drive);color:#fff}
+.path .f svg{flex:none}
+.path .arr{color:var(--muted)}
+
+/* folders */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px}
+.chips a{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:500;transition:border-color .15s,transform .15s}
+.chips a:hover{border-color:var(--drive);transform:translateY(-1px)}
+.chips a svg{flex:none;color:var(--drive)}
+.chips a span.new{margin-left:auto;font-size:12px;color:var(--rec);font-weight:700}
+.hint{margin-top:14px;color:var(--muted);font-size:14.5px}
+
+/* board: the one panel teachers return to every class */
+.board{background:var(--surface);border:2px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 24px 48px -28px rgba(10,20,40,.55)}
+.board-head{background:var(--ink);color:var(--bg);padding:22px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap}
+.board-head .eyebrow{color:inherit;opacity:.75;margin-bottom:8px}
+.board-head h2{font-size:clamp(22px,3.2vw,30px)}
+.board-head p{opacity:.8;font-size:15px}
+.board-body{padding:24px 28px 26px}
+.board .tabs{margin-top:20px}
+.board .chips a{background:var(--bg)}
+@media (max-width:520px){.board-head,.board-body{padding-left:18px;padding-right:18px}}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details .body{padding:0 0 16px;color:var(--muted)}
+.faq{margin-top:28px}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tw{overflow-x:auto;margin-top:6px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+td:last-child{font-family:var(--font-mono);font-size:14px}
+
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;color:var(--muted);font-size:14.5px}
+
+@media (max-width:820px){
+  .hero-grid,.two,.cols3{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){ .flow{grid-template-columns:1fr} section{padding-top:56px} }
+</style>
+<style>
+.say{background:var(--soft);border-left:4px solid var(--rec);border-radius:10px;padding:14px 16px;margin-top:12px;color:var(--ink);font-size:15.5px}
+.say+.say{margin-top:10px}
+.say small{display:block;color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:4px}
+.card .say{margin-top:12px}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;font-size:15px;color:var(--ink)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;cursor:pointer;margin-top:12px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.chips{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.chips .item a,.chips .item button{white-space:nowrap}
+.chips .item{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 14px}
+.chips .item span.nm{flex:1;font-weight:500}
+.chips .item a,.chips .item button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 10px;cursor:pointer;text-decoration:none}
+.chips .item button.done{background:var(--drive);border-color:var(--drive);color:#fff}
+.chips .item .new{font-size:12px;color:var(--rec);font-weight:700}
+.dont li::marker{color:var(--rec)}
+.tw table td:last-child{font-family:var(--font-body);font-size:15px}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="목차">
+  <div class="wrap">
+    <b><i></i>녹화본 · 사업부용</b>
+    <a href="#links">수업 링크</a>
+    <a href="#how">운영 방식</a>
+    <a href="#share">학생 배포</a>
+    <a href="#speech">상담 스피치</a>
+    <a href="#faq">자주 받는 질문</a>
+    <a href="#dont">하지 말 것</a>
+  </div>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><i></i>사업부용 안내</div>
+      <h1>놓친 수업, <em>다시 볼 수 있습니다</em></h1>
+      <p class="sub">12월부터 모든 수업을 매 회차 녹화해서 수업 당일 올립니다. 사업부는 링크를 학생에게 전달하고, 상담에서 이 제도를 안내합니다.</p>
+    </div>
+    <div class="obs" aria-hidden="true">
+      <div class="bar"><span></span><span></span><span></span></div>
+      <div class="screen">수업 당일 업로드 · 보기 전용</div>
+      <div class="row">
+        <div class="rec"><i></i>다시보기 ON</div>
+        <div class="mic"><s style="height:8px"></s><s style="height:16px"></s><s style="height:11px"></s><s style="height:22px"></s><s style="height:13px"></s></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="links" class="wrap">
+  <div class="board">
+    <div class="board-head">
+      <div>
+        <div class="eyebrow"><i></i>수업 링크</div>
+        <h2>학과를 고르고 링크를 복사하세요</h2>
+      </div>
+      <p>복사한 링크를 그 수업 학생에게만 보냅니다.</p>
+    </div>
+    <div class="board-body">
+      <div class="tabs" role="tablist" aria-label="학과" id="tabs" style="margin-top:0"></div>
+      <div class="chips" id="chips" role="tabpanel"></div>
+      <p class="hint">"신설"은 이번에 새로 생긴 수업입니다.</p>
+    </div>
+  </div>
+</section>
+<section id="how" class="wrap">
+  <div class="eyebrow"><i></i>운영 방식</div>
+  <h2>이렇게 운영됩니다</h2>
+  <p class="lead">강사가 녹화하고 올립니다. 사업부는 링크 전달과 안내만 맡습니다.</p>
+  <div class="rules">
+    <div class="rule"><small>대상</small><strong>모든 수업, 매 회차</strong><p>비대면 수강생도 포함됩니다.</p></div>
+    <div class="rule"><small>업로드</small><strong>수업 당일</strong><p>강사가 수업 후 그날 안에 올립니다. 업로드 직후에는 재생까지 몇십 분 걸릴 수 있습니다.</p></div>
+    <div class="rule"><small>녹화 내용</small><strong>강사 화면 + 음성</strong><p>학생 얼굴과 웹캠은 녹화하지 않습니다. 편집 없이 그대로 올립니다.</p></div>
+    <div class="rule"><small>보기 방식</small><strong>보기 전용</strong><p>다운로드는 막혀 있습니다. 링크로 들어와 재생만 할 수 있습니다.</p></div>
+    <div class="rule"><small>볼 수 있는 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 이주형 학과장이 삭제합니다.</p></div>
+    <div class="rule"><small>링크 단위</small><strong>수업별 폴더 하나</strong><p>한 수업은 링크 하나로 최근 1주일 치 영상을 봅니다.</p></div>
+  </div>
+  <div class="two">
+    <div class="card"><span class="tag">사업부</span><h3>환불을 줄입니다</h3><p>진도를 놓쳐서 그만두는 학생에게 "다시 보고 따라올 수 있다"는 대안을 줍니다.</p></div>
+    <div class="card"><span class="tag">교육부</span><h3>다시 볼 수 있게 합니다</h3><p>결석했거나 이해가 늦은 부분을 학생이 집에서 다시 봅니다.</p></div>
+  </div>
+</section>
+
+<section id="share" class="wrap">
+  <div class="eyebrow"><i></i>학생 배포</div>
+  <h2>학생에게 링크 전달하기</h2>
+  <p class="lead">수업마다 링크가 하나입니다. 개강할 때 한 번 보내면 그 링크에서 매 회차 영상을 업로드 후 1주일 동안 볼 수 있습니다.</p>
+  <ol class="flow">
+    <li><b>수업 고르기</b><p>맨 위 <a href="#links">수업 링크</a>에서 학과를 고르고, 전달할 수업을 찾습니다.</p></li>
+    <li><b>링크 복사</b><p><b style="display:inline">링크 복사</b>를 누릅니다. 열어서 확인하고 싶으면 <b style="display:inline">열기</b>를 누릅니다.</p></li>
+    <li><b>안내문과 함께 전달</b><p>아래 안내 문구에 링크를 붙여 그 수업 학생에게만 보냅니다. 단톡방, 문자, 카카오톡 모두 괜찮습니다.</p></li>
+    <li><b>새로 등록한 학생</b><p>중간에 들어온 학생에게도 같은 링크를 보내면 됩니다. 이미 올라간 회차부터 바로 볼 수 있습니다.</p></li>
+    <li><b>안 열린다는 학생</b><p>업로드 직후면 30분 뒤 다시 보라고 안내합니다. "액세스 권한 필요"가 뜨면 링크가 잘못된 것이니 다시 복사해 보내고, 그래도 안 되면 이주형 학과장에게 알립니다.</p></li>
+  </ol>
+
+  <div class="card" style="margin-top:28px"><span class="tag">복사해서 쓰는 안내 문구</span>
+    <h3>개강 안내 메시지</h3>
+    <div class="msg" id="msgText">[SBS아카데미 안산] ○○○ 수업 녹화본 안내
+
+이번 수업은 매 회차 녹화해서 수업 당일 올려 드립니다.
+결석했거나 다시 보고 싶은 부분이 있으면 아래 링크에서 보세요.
+
+▶ 녹화본 보기: (수업 링크)
+▶ 이용 방법·주의사항: (수강생 안내 페이지 링크)
+
+· 수업 당일 업로드, 업로드 후 1주일 동안만 볼 수 있고 이후 삭제됩니다.
+· 보기 전용이며 다운로드·화면 녹화·링크 공유는 금지입니다.
+· 녹화본은 수강생 본인 학습용입니다.</div>
+    <button class="btn" type="button" data-copy="msgText">문구 복사</button>
+    <p class="hint">○○○에 수업 이름을 넣고, 괄호 두 곳에 링크를 붙여 넣으세요.</p>
+  </div>
+
+  <div class="notice bar" role="note">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rec)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg>
+    <div><b>그 수업 학생에게만 그 수업 링크를 보냅니다.</b> 링크만 있으면 누구나 볼 수 있어서, 다른 반 링크가 가면 다른 반 영상까지 보게 됩니다.</div>
+  </div>
+</section>
+
+<section id="speech" class="wrap">
+  <div class="eyebrow"><i></i>상담 스피치</div>
+  <h2>상담에서 이렇게 말합니다</h2>
+  <p class="lead">핵심은 "결석해도 따라올 수 있다"입니다. 다만 녹화본이 수업을 대신한다고 말하지 않습니다.</p>
+
+  <div class="cols3">
+    <div class="card"><span class="tag">신규 등록 상담</span>
+      <h3>불안을 덜어 줍니다</h3>
+      <p>직장인, 대학생처럼 빠질 일이 걱정되는 분에게 씁니다.</p>
+      <div class="say"><small>이렇게</small>"저희는 모든 수업을 녹화해서 수업 당일 올려 드려요. 일이 생겨 빠지셔도 그날 영상으로 보고 다음 시간에 따라오실 수 있어요."</div>
+      <div class="say"><small>덧붙이기</small>"수업 들으시면서 놓친 부분만 다시 보셔도 되고요. 올라온 날부터 1주일 동안 볼 수 있으니 그 주 안에 꼭 보세요."</div>
+    </div>
+    <div class="card"><span class="tag">결석·진도 고민</span>
+      <h3>다시 볼 방법을 줍니다</h3>
+      <p>"진도를 못 따라가겠다", "지난주에 빠졌다"는 학생에게 씁니다.</p>
+      <div class="say"><small>이렇게</small>"지난 수업은 1주일 안에 녹화본으로 보실 수 있어요. 어려웠던 부분은 멈춰 가면서 천천히 따라 해 보세요."</div>
+      <div class="say"><small>덧붙이기</small>"보시다 막히는 부분은 다음 수업 때 선생님께 바로 질문하시면 돼요."</div>
+    </div>
+    <div class="card"><span class="tag">환불·중단 상담</span>
+      <h3>계속 다닐 이유를 줍니다</h3>
+      <p>"따라가기 힘들어서 그만두고 싶다"는 경우에 씁니다.</p>
+      <div class="say"><small>이렇게</small>"놓친 부분은 녹화본으로 다시 보시면서 따라오실 수 있어요. 일주일만 녹화본으로 복습해 보시고 다시 이야기 나눠 볼까요?"</div>
+      <div class="say"><small>덧붙이기</small>"필요하면 담당 선생님과 진도 상담도 같이 잡아 드릴게요."</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card"><span class="tag">이렇게 말해도 됩니다</span>
+      <ol class="steps" style="list-style:disc">
+        <li>모든 수업을 매 회차 녹화합니다.</li>
+        <li>수업 당일 올라갑니다.</li>
+        <li>업로드 후 1주일 동안 다시 볼 수 있습니다.</li>
+        <li>휴대폰으로도 볼 수 있습니다.</li>
+        <li>비대면 수강생도 볼 수 있습니다.</li>
+      </ol>
+    </div>
+    <div class="card"><span class="tag" style="background:var(--rec);color:#fff">이렇게 말하면 안 됩니다</span>
+      <ol class="steps dont" style="list-style:disc">
+        <li>"수업 안 오셔도 영상으로 다 돼요." → 녹화본은 복습용이고 출석은 기존 기준을 따릅니다.</li>
+        <li>"영상 받아서 계속 가지고 계셔도 돼요." → 다운로드는 막혀 있고, 1주일이 지나면 삭제됩니다.</li>
+        <li>"나중에 몰아서 보셔도 돼요." → 1주일이 지나면 삭제되니 그 주 안에 봐야 합니다.</li>
+        <li>"친구랑 같이 보셔도 돼요." → 링크 공유는 금지입니다.</li>
+        <li>"편집된 강의처럼 깔끔해요." → 편집 없이 수업 그대로 올립니다.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <div class="eyebrow"><i></i>자주 받는 질문</div>
+  <h2>학생이 물어보면</h2>
+  <div class="faq">
+    <details><summary>녹화본 보면 출석으로 인정되나요?</summary><div class="body">아니요. 녹화본은 복습용이고 출석 기준은 기존과 같습니다. 국비·계좌제 수업은 특히 출결 기준이 따로 있으니 그대로 안내합니다.</div></details>
+    <details><summary>언제 올라와요?</summary><div class="body">수업 당일 안에 올라옵니다. 올라온 직후에는 "처리 중"이 뜰 수 있고, 보통 몇십 분 뒤 재생됩니다.</div></details>
+    <details><summary>다운로드할 수 있어요?</summary><div class="body">아니요. 보기 전용입니다. 화면 녹화로 저장하는 것도 금지입니다.</div></details>
+    <details><summary>언제까지 볼 수 있어요?</summary><div class="body">영상마다 올라온 날부터 1주일 동안 볼 수 있고, 그 뒤에는 삭제되어 다시 제공할 수 없습니다.</div></details>
+    <details><summary>휴대폰으로도 돼요?</summary><div class="body">네. 링크를 누르면 브라우저나 구글 드라이브 앱에서 재생됩니다. 와이파이에서 보시길 권합니다.</div></details>
+    <details><summary>구글 로그인이 필요해요?</summary><div class="body">보통은 필요 없습니다. "액세스 권한 필요"가 뜨면 링크가 잘못된 경우이니 다시 보내 드립니다.</div></details>
+    <details><summary>제 목소리도 녹화되나요?</summary><div class="body">얼굴은 녹화하지 않습니다. 다만 수업 중 질문하면 목소리가 마이크에 들어갈 수 있습니다. 원하지 않으면 담당 강사에게 말씀해 달라고 안내합니다.</div></details>
+  </div>
+</section>
+
+<section id="dont" class="wrap">
+  <div class="eyebrow"><i></i>하지 말 것</div>
+  <h2>사업부가 지킬 것</h2>
+  <div class="rules">
+    <div class="rule no"><small>링크</small><strong>다른 반에 보내지 않기</strong><p>그 수업 학생에게만 그 수업 링크를 보냅니다.</p></div>
+    <div class="rule no"><small>공개</small><strong>홍보물에 링크 넣지 않기</strong><p>블로그, SNS, 홈페이지에 녹화본 링크를 올리지 않습니다. "녹화본 제공"이라는 사실만 홍보합니다.</p></div>
+    <div class="rule no"><small>설정</small><strong>드라이브 설정 건드리지 않기</strong><p>폴더 공유 설정, 영상 삭제·이동은 하지 않습니다. 필요하면 이주형 학과장에게 요청합니다.</p></div>
+    <div class="rule"><small>문의</small><strong>이주형 학과장</strong><p>영상이 없거나, 링크가 안 되거나, 설정이 이상하면 바로 알려 주세요.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">SBS아카데미 수업 녹화본 · 사업부용 안내 · 2026.12 · 문의 이주형 학과장</div>
+</footer>
+
+<script>
+(function(){
+  var D = "https://drive.google.com/drive/folders/";
+  var data = [
+    {name:"편집", id:"1XRC5Yv8p_P_iXdeY1mOdSNzS8EOVmEUn", items:[
+      ["AI기초디자인", "1DgmN3MEkvLT_qc5X9o7nkUFIso-6x79Z"],["AI응용디자인", "1LF2j-NMlE32nQBmBsgV5vpDrxjKOVLXI"],["UIUX/피그마", "1f5Ci92-BS12mIuUOHta8h8ET_COfc05m"],["편집PO", "1DT0-A8Km41q_QcyfV4ZAhzxhgcKUSaZU"],["GTQI", "1Fm7DCNG8T6Fydd_Hdg3HsVfci_xKnQNU"],["GTQ", "13vu33WV4BmxzhcKapME2u-xysnZGeS0u"],["그래픽스운용기능사", "11LM3ES8jkXGxTq3-gxBI9CORudnVOs5m"],["브랜딩/인포", "1se-trrtBtlYZGJ640oID9q2GufFJ_bAo"],["인디자인", "1T_D9eRkW1eynrDVze9wCV_ChEHPq2pfA"],["그래픽아트웍", "1Y1doiCCB5-sdwDLvJk9rcq80hSxNCe19"],["SNS", "17ZDWxTvCEMSyDTy2G4puiPf8rGXayqeA", 1]]},
+    {name:"아트웍", id:"1hjQEGRtQjIwO1h4AE3dUx7NFHIV3wpw5", items:[
+      ["디지털드로잉1", "1Vgn3jIm0qxpwH9lLW8X8Tcs6cRt5X3CE"],["디지털드로잉2", "1ljCaPp51nKKudHJCmhFrVplqfxsYwVnS"],["디지털드로잉3", "1fMVKGwXyNB9nc92lpr0TpRdk3p5lCdOL"],["디지털드로잉4", "1BfHNKqnl5vzY1ry9mvASOcQbfxywtj9T"],["디지털드로잉5", "1xOCX7VsLPKA7mGSWultPwUUkkj95052U"],["디지털드로잉6", "1_6oLfXKWOpHykfH8-fMraaVEB2tr14Pz"],["아트파운데이션1", "1lD578YwzcyPqDA7QPbIOZ9qOMmxH2P4F"],["아트파운데이션2", "1iW9TVDASZb-i1n-FmA89hpECZmcW0OPp"],["아트파운데이션3", "1xDfcEhEmUYfZw0npky0y1nkKq-HOX96y"],["모션디드", "1uAANBw7brGqOfPG_xDdrVFb_MD1Q09Yx"],["이모티콘", "1SQ_DFCEvDFk57U-XPdJWpYv0pOFYP2Ow"],["AI 2D 디자인", "1E6QFcsZX5r7ht4LDL1XFbKT7BS8WNpep"]]},
+    {name:"인테리어", id:"1J0b0--BeJHuVA4a5YtBg0Wwvfvb1vLAT", items:[
+      ["캐드1", "16t-rncu_Oxlvt7TEZc7GLxOjdfLxItSq"],["캐드2", "1FeMItY2xeEtG6ohQ0eYTyHZOsxwHrT_p"],["스케치업1", "1kZukgRg7k8XLU1jxsy98ANSemXvabJYi"],["스케치업2", "1SNQO-23NLcPx6wtOIrjt4W43IMRKmgsM"],["스케치업3", "143FcE2yhLXvnF5JZ7Cv_Y0TNXURuGlu1"],["BIM1", "1zhGf-h8uyA7p6qv5kpWZeeNvijRYlR21"],["BIM2", "1uho1jl7p0obhnrXJ7YmnW9Wv3VMAuHeY"],["실내자격증", "1xoT0vlfcFbmlE1snP6xQexhQJdnOZP-V"],["AI인테리어", "100uU3bafTnHFpw6PNYLtKOnx-RCo7cAg"],["인테리어PO", "1FBPtkhot1snUbpJoElaT7kMicMG9qhSu"],["솔리드웍스", "1OjAyne5GNKCeK1Mm1yObr3HIDDh-901P"],["인벤터", "191NfcIXICKC3jBqqy9IdgYo09uReTJEr"],["라이노", "1oN0TIoLwNzsPElHL5JgwZSKmZsgtb2de"],["3D프린터운용기능사", "1sM436bo03y_RLfYR21kJ_NDPoJHcl5J3"],["전산응용건축제도기능사", "15fVDi8IKD_B1Hdn0uplGQh2h_KUt7YbA"],["전산응용기계제도기능사", "1VX5zUj6zO-RuIsYFBO7G8mY5QY8-vq_9"],["인테리어 계좌제", "1xvOpOVa1dJEWTCLIuY4V9RxMxRS7FyC8"]]},
+    {name:"CG", id:"1k3OqCfLBKuvO9P3tKuRQnmOOrzV-SZdO", items:[
+      ["마야1", "1MDov6H-94O8hkSpEZyij_YgqKBDue-l_"],["마야2", "11WwgPCtHFscWXqZK7u2ja0rmhCZXIS8H"],["마야3", "1VwGSWnCjjBS-a5bUKI2EyZ_MGiBZmAqh"],["마야4", "1IzshVpzUdukhmgHFuYz9DRbLU6FEtjlF"],["마야5", "1_ABqLTQS1xHZXHINGqXk7x10J3gjTbED"],["마야6", "1EQ9YzKCD3ox71qONJPI0w_5n6vpwumQh"],["마야7", "1lsQXRtUJ2Yxnb43sTPG3UPeQLMq596Zm"],["마야8", "1DxzBK07wIlBbZr_L8sWjadfQgltN2mZb"],["마야PO", "1Q4Gsuyh6R79TJmPosFJRRxbwlYXuwSuv"]]},
+    {name:"모션", id:"1rrP1FY8-B5bxGHehcUA_kwVf1RoyHDRk", items:[
+      ["시포디1", "1-RKzTBidXmBfz398RSpLPjAe-L1QjUmE"],["시포디2", "1lfmzI_RfikRSVLJRWJUFsW3HHWk7cEoe"],["시포디3", "1kXpguN-lh1LWVa7r3DgNkb8zFLVI41qK"],["어드벤스시포디1", "1eymzAhX3saunTMpDC89PNUTmqVbsMGmM"],["어드벤스시포디2", "1Kyi6XAyj_kkrdsrQVrNAMuoUj_M9nLw3"],["어드벤스시포디3", "1tfZm9TxMrs-UXFnsX8jqgGypJqo3cfrl"],["유크리기초·심화", "1rbmWXQp4Hv5e_RkX6omg8i2QMfvAO4TQ"],["모션PO", "113jY-u45nYZZ5P3tb20Um64bpUZ8Z9V_"],["에펙1", "1Vdv4aoHq2mArSGOyGd36Pm0kBVWcaNwa"],["에펙2", "1RJLZ_ow4nZYGY0LzeS392i758V1nycm4"],["프리미어심화", "1EtEMKOASdJJi7BHrVvxO1q16zufSnX7u"],["모션 계좌제", "1adllP__tXEOVe1i7oUSeIgkCWTL2bLEo"],["AI 유튜브", "1j2opVxUXPZ6uviQ1K1bWkeMMNI2iwZll"],["AI 영상디자인", "11CinQMSN64fQbEsFTHEdZ-c3CP_40kpW"],["AI 숏드라마", "1g9YBUQLDM7Mm18Iy1ngvAmeg_MqMkW82", 1],["프리미어", "18wyGfWAMbo6_4wEi11uwwVLZNHM5009M"]]},
+    {name:"자격증", id:"1hJSJSGCQGl0r63Qpzm1yhj5h-pcYlwTQ", items:[
+      ["사무 기초1", "1a6RzNL6GS3i6Ncv7_SK2qXBPPjc1pOtr"],["사무 기초2", "1tCAvnJqI9OzrjIgdxWuTEyfOfJPVaBqr"],["AI 기초1", "1KtsY0IsmGqHy9pbAxUg5ENse3elgzlpS"],["AI 기초2", "1JX6d6pDxN23f2Q2HmTLwf40n4A3wnwOB"],["컴활", "1l2txaf00z0tBvBbG1ZDLlddkd5yRsahO"],["모스", "1iFDNkk_lhtdZ5hOKfc0wEspwpL1fjKtB"],["실전OA1", "1Hm93AVe3W9QhF9iXlfmpQmp-BOtAzPJJ"],["실전OA2", "1OlbYu09ijwi9KcmGDm6IKla1_ZcmdEvf"],["전산회계1급", "1oIo-beESU6nMW9po71S4UwpySFhMxr0x"],["전산세무2급", "1vUx4Lk-MI44TNifdNjUVudTd13i5D_wp"],["AI에이전트1", "16UzyKbCWeAususrneS0k8W1wNquIJ457"],["AI에이전트2", "1iPJ-HXOfDH5o2_ZIJbyWH7YVs61tdstU"],["AI프롬프트엔지니어링", "1_ar4wQAoTq0y9KmhtYspu2dyFurMNxus"]]}
+  ];
+
+  var tabs = document.getElementById("tabs"), chips = document.getElementById("chips");
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+  function copy(text, btn, label){
+    function ok(){ btn.textContent = "복사됨"; btn.classList.add("done"); setTimeout(function(){ btn.textContent = label; btn.classList.remove("done"); }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function(){ fallback(text); ok(); });
+    } else { fallback(text); ok(); }
+  }
+  function fallback(text){
+    var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch(e) {} document.body.removeChild(t);
+  }
+  function show(i){
+    var d = data[i];
+    Array.prototype.forEach.call(tabs.children, function(b,j){ b.setAttribute("aria-selected", j===i ? "true":"false"); });
+    chips.innerHTML = d.items.map(function(it){
+      var url = D + it[1];
+      return '<div class="item"><span class="nm">'+esc(it[0])+(it[2]?' <span class="new">신설</span>':'')+'</span>'+
+             '<a href="'+url+'" target="_blank" rel="noopener">열기</a>'+
+             '<button type="button" data-url="'+url+'">링크 복사</button></div>';
+    }).join("");
+  }
+  chips.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-url]"); if (b) copy(b.getAttribute("data-url"), b, "링크 복사");
+  });
+  data.forEach(function(d,i){
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role","tab");
+    b.textContent = d.name + " " + d.items.length;
+    b.addEventListener("click", function(){ show(i); });
+    tabs.appendChild(b);
+  });
+  show(0);
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){ copy(document.getElementById(b.getAttribute("data-copy")).textContent, b, "문구 복사"); });
+  });
+})();
+</script>
+</body>
+</html>
