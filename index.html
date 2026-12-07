@@ -96,10 +96,10 @@ nav.top a:hover{color:var(--ink)}
 
 /* flow */
 .flow{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative}
-.flow li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:14px;font-variant-numeric:tabular-nums}
-.flow li:last-child::before{background:var(--rec);color:#fff}
-.flow li:last-child{grid-column:1/-1}
+.flow>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;position:relative}
+.flow>li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:900;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.flow>li:last-child::before{background:var(--rec);color:#fff}
+.flow>li:last-child{grid-column:1/-1}
 .flow b{display:block;font-size:18px;margin-bottom:4px}
 .flow p{color:var(--muted);font-size:15px}
 code,.mono{font-family:var(--font-mono);font-size:.92em;background:var(--soft);padding:2px 7px;border-radius:6px;word-break:break-all}
@@ -179,6 +179,18 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 .chips .item .new{font-size:12px;color:var(--rec);font-weight:700}
 .dont li::marker{color:var(--rec)}
 .tw table td:last-child{font-family:var(--font-body);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.acts .btn{margin-top:0;display:inline-block;text-decoration:none}
+.pin-on{position:relative;height:calc(100vh + 5 * 30vh)}
+.pin-on .pin-stick{position:sticky;top:56px;min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;padding:8px 0 24px}
+.pin-on .flow{margin-top:20px}
+.pin-on .flow>li{opacity:.26;transform:scale(.97);transition:opacity .35s ease,transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.pin-on .flow>li.active{opacity:1;transform:none;border-color:var(--ink);box-shadow:0 18px 40px -26px rgba(10,20,40,.7)}
+.pin-on .flow>li:last-child{grid-column:auto}
+.pin-on .flow>li:last-child::before{background:var(--ink);color:var(--bg)}
+.pin-hint{display:none;margin-top:10px;color:var(--muted);font-size:14.5px}
+.pin-on .pin-hint{display:block}
+@media (prefers-reduced-motion: reduce){.pin-on .flow>li{transition:none}}
+.flow ul.sub{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:4px}
 </style>
 </head>
 <body>
@@ -186,12 +198,12 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 <nav class="top" aria-label="목차">
   <div class="wrap">
     <b><i></i>녹화본 · 사업부용</b>
+    <a href="#why">왜 하나요</a>
     <a href="#links">수업 링크</a>
     <a href="#how">운영 방식</a>
-    <a href="#share">학생 배포</a>
     <a href="#speech">상담 스피치</a>
+    <a href="#dont">주의사항</a>
     <a href="#faq">자주 받는 질문</a>
-    <a href="#dont">하지 말 것</a>
   </div>
 </nav>
 
@@ -214,6 +226,14 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 </header>
 
 <main>
+<section id="why" class="wrap">
+  <div class="eyebrow"><i></i>왜 하나요</div>
+  <h2>놓친 수업을 다시 볼 수 있게 합니다</h2>
+  <div class="two">
+    <div class="card"><span class="tag">사업부</span><h3>환불을 줄입니다</h3><p>진도를 놓쳐서 그만두는 학생에게 "다시 보고 따라올 수 있다"는 대안을 줍니다.</p></div>
+    <div class="card"><span class="tag">교육부</span><h3>다시 볼 수 있게 합니다</h3><p>결석했거나 이해가 늦은 부분을 학생이 집에서 다시 봅니다.</p></div>
+  </div>
+</section>
 <section id="links" class="wrap">
   <div class="board">
     <div class="board-head">
@@ -231,58 +251,34 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   </div>
 </section>
 <section id="how" class="wrap">
+  <div class="pin-track" id="howTrack"><div class="pin-stick">
   <div class="eyebrow"><i></i>운영 방식</div>
   <h2>이렇게 운영됩니다</h2>
   <p class="lead">강사가 녹화하고 올립니다. 사업부는 링크 전달과 안내만 맡습니다.</p>
-  <div class="rules">
-    <div class="rule"><small>대상</small><strong>모든 수업, 매 회차</strong><p>비대면 수강생도 포함됩니다.</p></div>
-    <div class="rule"><small>업로드</small><strong>수업 당일</strong><p>강사가 수업 후 그날 안에 올립니다. 업로드 직후에는 재생까지 몇십 분 걸릴 수 있습니다.</p></div>
-    <div class="rule"><small>녹화 내용</small><strong>강사 화면 + 음성</strong><p>학생 얼굴과 웹캠은 녹화하지 않습니다. 편집 없이 그대로 올립니다.</p></div>
-    <div class="rule"><small>보기 방식</small><strong>보기 전용</strong><p>다운로드는 막혀 있습니다. 링크로 들어와 재생만 할 수 있습니다.</p></div>
-    <div class="rule"><small>볼 수 있는 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지난 영상은 이주형 학과장이 삭제합니다.</p></div>
-    <div class="rule"><small>링크 단위</small><strong>수업별 폴더 하나</strong><p>한 수업은 링크 하나로 최근 1주일 치 영상을 봅니다.</p></div>
-  </div>
-  <div class="two">
-    <div class="card"><span class="tag">사업부</span><h3>환불을 줄입니다</h3><p>진도를 놓쳐서 그만두는 학생에게 "다시 보고 따라올 수 있다"는 대안을 줍니다.</p></div>
-    <div class="card"><span class="tag">교육부</span><h3>다시 볼 수 있게 합니다</h3><p>결석했거나 이해가 늦은 부분을 학생이 집에서 다시 봅니다.</p></div>
-  </div>
-</section>
-
-<section id="share" class="wrap">
-  <div class="eyebrow"><i></i>학생 배포</div>
-  <h2>학생에게 링크 전달하기</h2>
-  <p class="lead">수업마다 링크가 하나입니다. 개강할 때 한 번 보내면 그 링크에서 매 회차 영상을 업로드 후 1주일 동안 볼 수 있습니다.</p>
+  <p class="pin-hint">아래로 스크롤하면 1번부터 차례대로 밝아집니다.</p>
   <ol class="flow">
-    <li><b>수업 고르기</b><p>맨 위 <a href="#links">수업 링크</a>에서 학과를 고르고, 전달할 수업을 찾습니다.</p></li>
-    <li><b>링크 복사</b><p><b style="display:inline">링크 복사</b>를 누릅니다. 열어서 확인하고 싶으면 <b style="display:inline">열기</b>를 누릅니다.</p></li>
-    <li><b>안내문과 함께 전달</b><p>아래 안내 문구에 링크를 붙여 그 수업 학생에게만 보냅니다. 단톡방, 문자, 카카오톡 모두 괜찮습니다.</p></li>
-    <li><b>새로 등록한 학생</b><p>중간에 들어온 학생에게도 같은 링크를 보내면 됩니다. 이미 올라간 회차부터 바로 볼 수 있습니다.</p></li>
+    <li><b>그 달 수업 링크만 전달</b><p>강사가 올린 녹화본 중, 사업부는 그 달에 열리는 수업의 링크만 전달해 주시면 됩니다.</p></li>
+    <li><b>수업 후 강사가 업로드</b><p>수업이 끝난 뒤 강사가 녹화본을 구글 드라이브에 업로드합니다. 업로드 직후에는 영상 처리 시간이 있어 재생까지 시간이 걸립니다.</p></li>
+    <li><b>업로드 후 1주일 뒤 삭제</b><p>녹화본을 평생 제공하는 것이 목표가 아니라, 다음 수업 진도에 영향이 가지 않게 하는 것이 목표입니다. 그래서 업로드 후 1주일이 지나면 삭제합니다.</p></li>
+    <li><b>수업 등록 시 안내</b><p>사업부는 수업 등록 시 학생에게 배포 자료(수강생 안내 페이지)로 이용 방법과 주의사항을 안내합니다. 상담 때 쓸 말은 <a href="#speech">상담 스피치</a>에 정리했습니다.</p><div class="acts"><a class="btn" href="student.html" download="수강생안내.html">수강생 안내 다운로드</a><a class="btn ghost" href="student.html" target="_blank" rel="noopener">열어 보기</a></div></li>
+    <li><b>개강 안내에 링크 첨부</b><p>개강 안내를 할 때 링크를 같이 첨부해서 전달합니다.</p>
+      <ul class="sub"><li>맨 위 <a href="#links">수업 링크</a>에서 학과 고르기</li><li>링크 복사하기</li><li>개강 안내와 함께 전달</li></ul></li>
     <li><b>안 열린다는 학생</b><p>업로드 직후면 30분 뒤 다시 보라고 안내합니다. "액세스 권한 필요"가 뜨면 링크가 잘못된 것이니 다시 복사해 보내고, 그래도 안 되면 이주형 학과장에게 알립니다.</p></li>
   </ol>
+  </div></div>
 
-  <div class="card" style="margin-top:28px"><span class="tag">복사해서 쓰는 안내 문구</span>
-    <h3>개강 안내 메시지</h3>
+  <div class="card" style="margin-top:28px"><span class="tag">개강 안내 메시지</span>
     <div class="msg" id="msgText">[SBS아카데미 안산] ○○○ 수업 녹화본 안내
 
-이번 수업은 매 회차 녹화해서 수업 당일 올려 드립니다.
-결석했거나 다시 보고 싶은 부분이 있으면 아래 링크에서 보세요.
-
+놓친 수업은 아래 링크에서 다시 보세요.
 ▶ 녹화본 보기: (수업 링크)
 ▶ 이용 방법·주의사항: (수강생 안내 페이지 링크)
 
-· 수업 당일 업로드, 업로드 후 1주일 동안만 볼 수 있고 이후 삭제됩니다.
-· 보기 전용이며 다운로드·화면 녹화·링크 공유는 금지입니다.
-· 녹화본은 수강생 본인 학습용입니다.</div>
+업로드 후 1주일 동안 볼 수 있습니다.</div>
     <button class="btn" type="button" data-copy="msgText">문구 복사</button>
     <p class="hint">○○○에 수업 이름을 넣고, 괄호 두 곳에 링크를 붙여 넣으세요.</p>
   </div>
-
-  <div class="notice bar" role="note">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--rec)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg>
-    <div><b>그 수업 학생에게만 그 수업 링크를 보냅니다.</b> 링크만 있으면 누구나 볼 수 있어서, 다른 반 링크가 가면 다른 반 영상까지 보게 됩니다.</div>
-  </div>
 </section>
-
 <section id="speech" class="wrap">
   <div class="eyebrow"><i></i>상담 스피치</div>
   <h2>상담에서 이렇게 말합니다</h2>
@@ -322,7 +318,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     <div class="card"><span class="tag" style="background:var(--rec);color:#fff">이렇게 말하면 안 됩니다</span>
       <ol class="steps dont" style="list-style:disc">
         <li>"수업 안 오셔도 영상으로 다 돼요." → 녹화본은 복습용이고 출석은 기존 기준을 따릅니다.</li>
-        <li>"영상 받아서 계속 가지고 계셔도 돼요." → 다운로드는 막혀 있고, 1주일이 지나면 삭제됩니다.</li>
+        <li>"영상 받아서 계속 가지고 계셔도 돼요." → 영상 저장은 금지이고, 1주일이 지나면 삭제됩니다.</li>
         <li>"나중에 몰아서 보셔도 돼요." → 1주일이 지나면 삭제되니 그 주 안에 봐야 합니다.</li>
         <li>"친구랑 같이 보셔도 돼요." → 링크 공유는 금지입니다.</li>
         <li>"편집된 강의처럼 깔끔해요." → 편집 없이 수업 그대로 올립니다.</li>
@@ -330,29 +326,27 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
     </div>
   </div>
 </section>
-
+<section id="dont" class="wrap">
+  <div class="eyebrow"><i></i>주의사항</div>
+  <h2>이것만은 지켜 주세요</h2>
+  <div class="rules">
+    <div class="rule no"><small>링크</small><strong>다른 반에 보내지 않기</strong><p>그 수업 학생에게만 그 수업 링크를 보냅니다.</p></div>
+    <div class="rule no"><small>공개</small><strong>홍보물에 링크 넣지 않기</strong><p>블로그, SNS, 홈페이지에 녹화본 링크를 올리지 않습니다. "녹화본 제공"이라는 사실만 홍보합니다.</p></div>
+    <div class="rule no"><small>설정</small><strong>드라이브 설정 건드리지 않기</strong><p>폴더 공유 설정, 영상 삭제·이동은 하지 않습니다. 필요하면 이주형 학과장에게 요청합니다.</p></div>
+    <div class="rule"><small>문의</small><strong>이주형 학과장</strong><p>영상이 없거나, 링크가 안 되거나, 설정이 이상하면 바로 알려 주세요.</p></div>
+  </div>
+</section>
 <section id="faq" class="wrap">
   <div class="eyebrow"><i></i>자주 받는 질문</div>
   <h2>학생이 물어보면</h2>
   <div class="faq">
     <details><summary>녹화본 보면 출석으로 인정되나요?</summary><div class="body">아니요. 녹화본은 복습용이고 출석 기준은 기존과 같습니다. 국비·계좌제 수업은 특히 출결 기준이 따로 있으니 그대로 안내합니다.</div></details>
     <details><summary>언제 올라와요?</summary><div class="body">수업 당일 안에 올라옵니다. 올라온 직후에는 "처리 중"이 뜰 수 있고, 보통 몇십 분 뒤 재생됩니다.</div></details>
-    <details><summary>다운로드할 수 있어요?</summary><div class="body">아니요. 보기 전용입니다. 화면 녹화로 저장하는 것도 금지입니다.</div></details>
+    <details><summary>다운로드할 수 있어요?</summary><div class="body">보기 전용 영상이라 저장이나 다운로드는 금지입니다. 화면 녹화로 저장하는 것도 금지입니다.</div></details>
     <details><summary>언제까지 볼 수 있어요?</summary><div class="body">영상마다 올라온 날부터 1주일 동안 볼 수 있고, 그 뒤에는 삭제되어 다시 제공할 수 없습니다.</div></details>
     <details><summary>휴대폰으로도 돼요?</summary><div class="body">네. 링크를 누르면 브라우저나 구글 드라이브 앱에서 재생됩니다. 와이파이에서 보시길 권합니다.</div></details>
     <details><summary>구글 로그인이 필요해요?</summary><div class="body">보통은 필요 없습니다. "액세스 권한 필요"가 뜨면 링크가 잘못된 경우이니 다시 보내 드립니다.</div></details>
     <details><summary>제 목소리도 녹화되나요?</summary><div class="body">얼굴은 녹화하지 않습니다. 다만 수업 중 질문하면 목소리가 마이크에 들어갈 수 있습니다. 원하지 않으면 담당 강사에게 말씀해 달라고 안내합니다.</div></details>
-  </div>
-</section>
-
-<section id="dont" class="wrap">
-  <div class="eyebrow"><i></i>하지 말 것</div>
-  <h2>사업부가 지킬 것</h2>
-  <div class="rules">
-    <div class="rule no"><small>링크</small><strong>다른 반에 보내지 않기</strong><p>그 수업 학생에게만 그 수업 링크를 보냅니다.</p></div>
-    <div class="rule no"><small>공개</small><strong>홍보물에 링크 넣지 않기</strong><p>블로그, SNS, 홈페이지에 녹화본 링크를 올리지 않습니다. "녹화본 제공"이라는 사실만 홍보합니다.</p></div>
-    <div class="rule no"><small>설정</small><strong>드라이브 설정 건드리지 않기</strong><p>폴더 공유 설정, 영상 삭제·이동은 하지 않습니다. 필요하면 이주형 학과장에게 요청합니다.</p></div>
-    <div class="rule"><small>문의</small><strong>이주형 학과장</strong><p>영상이 없거나, 링크가 안 되거나, 설정이 이상하면 바로 알려 주세요.</p></div>
   </div>
 </section>
 
@@ -367,7 +361,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   var D = "https://drive.google.com/drive/folders/";
   var data = [
     {name:"편집", id:"1XRC5Yv8p_P_iXdeY1mOdSNzS8EOVmEUn", items:[
-      ["AI기초디자인", "1DgmN3MEkvLT_qc5X9o7nkUFIso-6x79Z"],["AI응용디자인", "1LF2j-NMlE32nQBmBsgV5vpDrxjKOVLXI"],["UIUX/피그마", "1f5Ci92-BS12mIuUOHta8h8ET_COfc05m"],["편집PO", "1DT0-A8Km41q_QcyfV4ZAhzxhgcKUSaZU"],["GTQI", "1Fm7DCNG8T6Fydd_Hdg3HsVfci_xKnQNU"],["GTQ", "13vu33WV4BmxzhcKapME2u-xysnZGeS0u"],["그래픽스운용기능사", "11LM3ES8jkXGxTq3-gxBI9CORudnVOs5m"],["브랜딩/인포", "1se-trrtBtlYZGJ640oID9q2GufFJ_bAo"],["인디자인", "1T_D9eRkW1eynrDVze9wCV_ChEHPq2pfA"],["그래픽아트웍", "1Y1doiCCB5-sdwDLvJk9rcq80hSxNCe19"],["SNS", "17ZDWxTvCEMSyDTy2G4puiPf8rGXayqeA", 1]]},
+      ["AI기초디자인", "1DgmN3MEkvLT_qc5X9o7nkUFIso-6x79Z"],["AI응용디자인", "1LF2j-NMlE32nQBmBsgV5vpDrxjKOVLXI"],["UIUX/피그마", "1f5Ci92-BS12mIuUOHta8h8ET_COfc05m"],["편집PO", "1DT0-A8Km41q_QcyfV4ZAhzxhgcKUSaZU"],["GTQI", "1Fm7DCNG8T6Fydd_Hdg3HsVfci_xKnQNU"],["GTQ", "13vu33WV4BmxzhcKapME2u-xysnZGeS0u"],["그래픽스운용기능사", "11LM3ES8jkXGxTq3-gxBI9CORudnVOs5m"],["브랜딩/인포", "1se-trrtBtlYZGJ640oID9q2GufFJ_bAo"],["인디자인", "1T_D9eRkW1eynrDVze9wCV_ChEHPq2pfA"],["그래픽아트웍", "1Y1doiCCB5-sdwDLvJk9rcq80hSxNCe19"],["SNS", "17ZDWxTvCEMSyDTy2G4puiPf8rGXayqeA", 1],["포토샵", "1JgFo8WLBvdXlxiOHn5MDJKOSAuPqNuJP"],["일러스트", "1IgBA3heczshle1mupjgY2JFjOwp1mz7a"]]},
     {name:"아트웍", id:"1hjQEGRtQjIwO1h4AE3dUx7NFHIV3wpw5", items:[
       ["디지털드로잉1", "1Vgn3jIm0qxpwH9lLW8X8Tcs6cRt5X3CE"],["디지털드로잉2", "1ljCaPp51nKKudHJCmhFrVplqfxsYwVnS"],["디지털드로잉3", "1fMVKGwXyNB9nc92lpr0TpRdk3p5lCdOL"],["디지털드로잉4", "1BfHNKqnl5vzY1ry9mvASOcQbfxywtj9T"],["디지털드로잉5", "1xOCX7VsLPKA7mGSWultPwUUkkj95052U"],["디지털드로잉6", "1_6oLfXKWOpHykfH8-fMraaVEB2tr14Pz"],["아트파운데이션1", "1lD578YwzcyPqDA7QPbIOZ9qOMmxH2P4F"],["아트파운데이션2", "1iW9TVDASZb-i1n-FmA89hpECZmcW0OPp"],["아트파운데이션3", "1xDfcEhEmUYfZw0npky0y1nkKq-HOX96y"],["모션디드", "1uAANBw7brGqOfPG_xDdrVFb_MD1Q09Yx"],["이모티콘", "1SQ_DFCEvDFk57U-XPdJWpYv0pOFYP2Ow"],["AI 2D 디자인", "1E6QFcsZX5r7ht4LDL1XFbKT7BS8WNpep"]]},
     {name:"인테리어", id:"1J0b0--BeJHuVA4a5YtBg0Wwvfvb1vLAT", items:[
@@ -416,6 +410,30 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   document.querySelectorAll("[data-copy]").forEach(function(b){
     b.addEventListener("click", function(){ copy(document.getElementById(b.getAttribute("data-copy")).textContent, b, "문구 복사"); });
   });
+})();
+</script>
+<script>
+(function(){
+  var track = document.getElementById("howTrack");
+  if (!track) return;
+  var items = Array.prototype.slice.call(track.querySelectorAll(".flow>li"));
+  var cur = -1;
+  function enabled(){ return window.innerWidth > 820 && window.innerHeight >= 620; }
+  function setActive(i){
+    if (i === cur) return; cur = i;
+    items.forEach(function(el, k){ el.classList.toggle("active", k === i); });
+  }
+  function update(){
+    var on = enabled();
+    track.classList.toggle("pin-on", on);
+    if (!on){ items.forEach(function(el){ el.classList.remove("active"); }); cur = -1; return; }
+    var scrolled = -track.getBoundingClientRect().top + 56;
+    var step = Math.round(scrolled / (window.innerHeight * 0.30));
+    setActive(Math.max(0, Math.min(items.length - 1, step)));
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 })();
 </script>
 </body>
