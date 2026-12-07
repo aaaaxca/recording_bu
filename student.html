@@ -174,6 +174,48 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
 .agree p{opacity:.85}
 .dont li::marker{color:var(--rec)}
 </style>
+<style>
+.shot{margin:28px 0 0}
+.drive{background:#131314;color:#e3e3e3;border:1px solid #2b2d31;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px -28px rgba(10,20,40,.55);font-family:"Noto Sans KR",system-ui,sans-serif}
+.drive-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #2b2d31;font-size:15px;color:#c4c7c5;flex-wrap:wrap}
+.drive-top b{color:#e3e3e3;font-weight:500;font-size:18px}
+.drive-top svg{flex:none}
+.drive-top .sep{opacity:.6}
+.drive-body{padding:16px 18px 20px}
+.drive-label{font-size:13px;color:#9aa0a6;margin-bottom:0}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.vid{background:#1e1f20;border-radius:14px;padding:10px;border:2px solid transparent}
+.vid .hd{display:flex;align-items:center;gap:10px;padding:2px 2px 10px;font-size:14px;font-weight:700;color:#e3e3e3}
+.vid .hd svg{flex:none}
+.vid .hd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vid .hd em{font-style:normal;color:#c4c7c5;font-size:18px;line-height:1;padding:0 4px}
+.vid .th{height:120px;border-radius:6px;background:#000;position:relative;overflow:hidden}
+.vid .th i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.vid .th i::after{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vid.pick .th i{top:40%}
+.tip{position:relative;display:inline-flex;align-items:center;gap:8px;background:#d92b25;color:#fff;font-size:13.5px;font-weight:700;line-height:1.35;padding:8px 12px;border-radius:10px}
+.tip b{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#d92b25;font-size:13px;font-weight:900}
+.tip::after{content:"";position:absolute;border:7px solid transparent}
+.tip.l::after{left:-13px;top:50%;margin-top:-7px;border-right-color:#d92b25}
+.tip.d::after{bottom:-13px;right:56px;border-top-color:#d92b25}
+.tip.u{position:absolute;left:10px;right:10px;bottom:10px;justify-content:center}
+.tip.u::after{top:-13px;left:50%;margin-left:-7px;border-bottom-color:#d92b25}
+.drive-top .tip{margin-left:auto}
+.drive-label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.drive-label .tip{margin-bottom:12px}
+.drive-label>span{margin-bottom:12px}
+@media (max-width:700px){.tip.l::after,.tip.d::after{display:none}}
+.vid.pick{border-color:#8ab4f8}
+.shot figcaption{margin-top:10px;color:var(--muted);font-size:14px}
+</style>
+<style>
+.linkshot{max-width:440px;margin:0 auto 6px;text-align:left}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px -22px rgba(10,20,40,.5)}
+.chat small{display:block;color:var(--muted);font-size:12.5px;margin-bottom:6px}
+.chat p{color:var(--ink);font-size:15px;line-height:1.55}
+.chat a.lk{color:var(--drive);text-decoration:underline;word-break:break-all;font-weight:500}
+.linkshot .dn{text-align:center;color:var(--rec);font-size:22px;line-height:1;margin:8px 0 6px}
+</style>
 </head>
 <body>
 
@@ -211,13 +253,37 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   <div class="eyebrow"><i></i>보는 방법</div>
   <h2>링크를 누르면 바로 볼 수 있습니다</h2>
   <p class="lead">따로 가입하거나 로그인하지 않아도 됩니다.</p>
-  <ol class="flow">
-    <li><b>링크 열기</b><p>안내받은 링크를 누릅니다. 구글 드라이브 폴더가 열립니다.</p></li>
-    <li><b>회차 고르기</b><p>영상 이름은 <code>날짜_과목_회차</code>입니다. 보고 싶은 날짜를 누릅니다.<br><code>20261203_마야_5회차</code></p></li>
-    <li><b>재생하기</b><p>가운데 재생 버튼을 누릅니다. 재생 속도와 화질은 영상 아래쪽 톱니바퀴에서 바꿀 수 있습니다.</p></li>
-    <li><b>휴대폰에서</b><p>링크를 누르면 브라우저나 구글 드라이브 앱에서 재생됩니다. 영상이 커서 와이파이에서 보는 것을 권합니다.</p></li>
-    <li><b>막히는 부분은 질문</b><p>녹화본을 보다가 막히면 표시해 두었다가 다음 수업 때 강사에게 바로 질문하세요.</p></li>
-  </ol>
+  <figure class="shot">
+    <div class="linkshot" aria-hidden="true">
+      <div class="chat">
+        <small>멘토 · 안내 메시지 (임시 링크 예시)</small>
+        <p>[SBS아카데미] 인디자인 수업 녹화본 안내<br>▶ 녹화본 보기: <a class="lk" tabindex="-1">https://example.com/indesign</a></p>
+      </div>
+      <div class="dn">▼</div>
+    </div>
+    <div class="drive" role="img" aria-label="구글 드라이브 폴더 화면 예시. 1. 링크를 누르면 폴더가 열립니다. 2. 보고 싶은 날짜의 영상을 누릅니다. 3. 가운데 재생 버튼을 누르면 재생됩니다. 인디자인 평일 09:00 폴더에 1회차부터 9회차 영상이 있습니다">
+      <div class="drive-top" aria-hidden="true">
+        <span>편집</span><span class="sep">›</span><span>인디자인</span><span class="sep">›</span><b>평일 09:00</b>
+        <span class="tip l"><b>1</b>링크를 누르면 폴더가 열립니다</span>
+      </div>
+      <div class="drive-body" aria-hidden="true">
+        <div class="drive-label"><span>이름 ↓</span><span class="tip d"><b>2</b>보고 싶은 날짜를 누릅니다 (이름: 날짜_과목_회차)</span></div>
+        <div class="vids">
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260601_인디자인_1회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260603_인디자인_2회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid pick"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260605_인디자인_3회차</span><em>⋮</em></div><div class="th"><i></i><span class="tip u"><b>3</b>가운데 ▶를 누르면 재생됩니다</span></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260608_인디자인_4회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260610_인디자인_5회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260612_인디자인_6회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260615_인디자인_7회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260617_인디자인_8회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+<div class="vid"><div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#f0453a"/><path d="M2 8h20" stroke="#fff" stroke-width="1.6"/><path d="M5 3l3 5M10 3l3 5M15 3l3 5" stroke="#fff" stroke-width="1.6"/></svg><span>20260619_인디자인_9회차</span><em>⋮</em></div><div class="th"><i></i></div></div>
+        </div>
+      </div>
+    </div>
+    <figcaption>위 링크는 임시 예시입니다. 실제 링크는 멘토가 전달합니다. 아래는 링크를 눌렀을 때의 예시 화면입니다. 내 수업 시간대 폴더(평일 09:00 등) 안에 회차별 영상이 이렇게 보입니다. 재생 속도와 화질은 영상 아래쪽 톱니바퀴에서 바꿀 수 있고, 실제로는 업로드 후 1주일 안의 영상만 보입니다.</figcaption>
+  </figure>
+  <div class="card" style="margin-top:16px"><span class="tag">막히는 부분은 질문</span><p style="color:var(--ink)">녹화본을 보다가 막히면 표시해 두었다가 다음 수업 때 강사에게 바로 질문하세요.</p></div>
   <div class="notice bar info" role="note">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--drive)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
     <div><b>링크는 즐겨찾기해 두세요.</b> 같은 링크에 매 회차 영상이 추가되고, 1주일이 지난 영상은 삭제됩니다.</div>
@@ -230,7 +296,7 @@ footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 56px;colo
   <div class="rules">
     <div class="rule"><small>업로드</small><strong>수업 당일</strong><p>수업이 끝나면 그날 안에 올라옵니다. 올라온 직후에는 "처리 중"이 뜰 수 있고, 보통 몇십 분 뒤에 재생됩니다.</p></div>
     <div class="rule"><small>볼 수 있는 기간</small><strong>업로드 후 1주일</strong><p>1주일이 지나면 영상은 삭제되고 다시 볼 수 없습니다. 놓친 수업은 그 주 안에 꼭 보세요.</p></div>
-    <div class="rule no"><small>다운로드</small><strong>불가</strong><p>보기 전용입니다. 저장하거나 내려받을 수 없습니다.</p></div>
+    <div class="rule no"><small>다운로드</small><strong>금지</strong><p>보기 전용입니다. 영상을 저장하거나 내려받지 마세요.</p></div>
     <div class="rule"><small>녹화 내용</small><strong>강사 화면 + 음성</strong><p>수강생 얼굴은 녹화하지 않습니다. 편집 없이 수업 그대로 올라옵니다.</p></div>
     <div class="rule"><small>용도</small><strong>본인 복습용</strong><p>녹화본은 수업을 대신하지 않습니다. 출석 기준은 기존과 같습니다.</p></div>
   </div>
